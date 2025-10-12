@@ -4,7 +4,7 @@
 --[[
     AddOn Name:         SigilOfAimTriangle
     Description:        Triangle-style crosshair reticle replacement with weapon swap and block flip animation
-    Version:            1.0.0
+    Version:            1.0.1
     Author:             VollständigerName
     Dependencies:       None
 --]]
@@ -14,7 +14,7 @@ SigilOfAimTriangle = {
     name = "SigilOfAimTriangle",
     
     -- Semantic version (Major=breaking, Minor=features, Patch=fixes)
-    version = "1.0.0",
+    version = "1.0.1",
     
 }
 
@@ -326,8 +326,10 @@ function SigilOfAimTriangleUpdate()
 
     -- Hide custom reticle in mouse mode (UI navigation)
     local inMouseMode = IsGameCameraUIModeActive()
+    local inSiegeWeapon = IsPlayerControllingSiegeWeapon()
+        
     if reticleControl then
-        reticleControl:SetHidden(inMouseMode)
+        reticleControl:SetHidden(inMouseMode or inSiegeWeapon)
     end
 
     -- Check if player is blocking and animate triangle flip accordingly
